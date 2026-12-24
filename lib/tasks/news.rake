@@ -35,30 +35,14 @@ namespace :news do
 
         # Send up to 10 embeds per execution to reduce requests
         news.map(&:embed).each_slice(10).each do |embeds|
-          # Collect the webhooks where the news should be sent. Shuffle them for fairness, and take them in
-          # slices so we can multithread them for faster execution. Each webhook has its own rate limit.
-          Webhook.where(locale: locale, category => true).shuffle.each_slice(10) do |webhooks|
-            threads = webhooks.map do |webhook|
-              Thread.new do
-                begin
-                  webhook.send_embeds(embeds)
-                rescue JSON::ParserError
-                  log("Missed a delivery for #{locale.upcase} #{category.capitalize}. Discord server error.")
-                rescue ArgumentError => e
-                  log("Missed a delivery for #{locale.upcase} #{category.capitalize}. #{e.message}")
-                rescue StandardError => e
-                  log("Missed a delivery for #{locale.upcase} #{category.capitalize}")
-                  log_exception(e)
-                end
-              end
-            end
+          # Deliver to the premium webhooks first
+          premium_webhooks = webhooks = Webhook.where(locale: locale, premium: true, category => true).order(:id)
+          deliver(premium_webhooks, embeds, locale, category, 'Premium')
 
-            # Wait for all of the threads before proceeding to the next slice
-            threads.map(&:join)
-          end
+          # Then deliver to the rest, shuffled for fairness
+          webhooks = Webhook.where(locale: locale, premium: false, category => true).shuffle
+          deliver(webhooks, embeds, locale, category, 'Standard')
         end
-
-        log("Delivery complete for #{locale.upcase} #{category.capitalize}")
       end
     rescue StandardError => e
       log("Delivery failed for #{locale.upcase} #{try(:category)&.capitalize}")
@@ -105,6 +89,33 @@ namespace :news do
         NewsMeta.create!(locale: locale, modified_at: Time.now, expires_at: Time.now)
       end
     end
+  end
+
+  def deliver(webhooks, embeds, locale, category, type)
+    return if webhooks.empty?
+
+    # Deliver in slices so we can multithread them for faster execution. Each webhook has its own rate limit.
+    webhooks.each_slice(10) do |slice|
+      threads = slice.map do |webhook|
+        Thread.new do
+          begin
+            webhook.send_embeds(embeds)
+          rescue JSON::ParserError
+            log("Missed a delivery for #{locale.upcase} #{category.capitalize}. Discord server error.")
+          rescue ArgumentError => e
+            log("Missed a delivery for #{locale.upcase} #{category.capitalize}. #{e.message}")
+          rescue StandardError => e
+            log("Missed a delivery for #{locale.upcase} #{category.capitalize}")
+            log_exception(e)
+          end
+        end
+      end
+
+      # Wait for all of the threads before proceeding to the next slice
+      threads.map(&:join)
+    end
+
+    log("Delivery complete for #{type} #{locale.upcase} #{category.capitalize}")
   end
 
   def log(message)

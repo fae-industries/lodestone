@@ -7,6 +7,7 @@
 #  locale      :string(255)      not null
 #  maintenance :boolean
 #  notices     :boolean
+#  premium     :boolean          default(FALSE)
 #  status      :boolean
 #  topics      :boolean
 #  updates     :boolean
