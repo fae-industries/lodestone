@@ -29,8 +29,6 @@ Rails.application.routes.draw do
     Lodestone.locales.each do |locale|
       get locale
     end
-
-    post 'subscribe'
   end
 
   get 'docs', to: redirect('https://documenter.getpostman.com/view/1779678/TzXzDHVk')

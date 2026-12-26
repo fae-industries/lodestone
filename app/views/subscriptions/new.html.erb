@@ -1,4 +1,6 @@
-<h2 class="text-center mt-2 mb-3"><%= t('title') %></h2>
+<h2 class="text-center mt-2 mb-3">
+  <%= link_to t('title'), root_path, class: 'text-decoration-none' %>
+</h2>
 
 <div class="row">
   <div class="col-12 col-lg-8 mx-auto">
@@ -29,9 +31,12 @@
               <% end %>
             </div>
             <div class="text-center">
-              <%= f.submit t('subscribe.submit'), class: 'btn discord' %>
+              <%= f.submit t('subscribe.submit'), class: 'btn btn-primary' %>
               <p class="my-2"><%= t('subscribe.permission').html_safe %></p>
             </div>
+          </div>
+          <div class="d-none text-center" data-subscribe-target="rssFinalStep">
+            <%= link_to t('subscribe.view_feed'), na_feed_path, class: 'btn btn-primary', data: { subscribe_target: 'rssLink' } %>
           </div>
         <% end %>
       </div>
