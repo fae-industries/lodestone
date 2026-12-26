@@ -20,7 +20,6 @@ en:
       select_one: "You must select at least one category."
       unknown: "Sorry, there was a problem with your subscription."
     integration_html: "Want to create your own integration? View the %{link}."
-    permission: "This requires the <b>Manage Webhooks</b> permission."
     region: "Region"
     steps:
       categories: "3. Which categories would you like to subscribe to?"
