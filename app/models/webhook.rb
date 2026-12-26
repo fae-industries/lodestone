@@ -48,8 +48,8 @@ class Webhook < ApplicationRecord
         # Check the Discord error code for valid JSON responses and handle appropriately
         response = JSON.parse(e.response.body)
 
-        if response['code'] == 10015
-          # Webhook has been deleted from the channel, so delete it from the database
+        if response['code'] == 10015 || response['code'] == 220001
+          # Webhook has been deleted or is trying to post to an unsupported forum channel, so delete it from the database
           destroy
         else
           raise ArgumentError.new("Received an unhandled Discord error code: #{response['code']}")
