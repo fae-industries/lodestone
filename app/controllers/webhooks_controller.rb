@@ -2,6 +2,7 @@ class WebhooksController < ApplicationController
   def subscribe
     state = encode_options
 
+    # Ensure at least one category has been selected
     if state.match?('1')
       redirect_to(Discord.authorize_url(state: encode_options, redirect_uri: save_webhook_url),
                   allow_other_host: true)
