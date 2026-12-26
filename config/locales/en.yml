@@ -12,19 +12,24 @@ en:
     github: "API Documentation"
     patreon: "Support on Patreon"
   subscribe:
-    application: "For Your Application"
-    categories: "Categories"
-    discord: "For Your Discord Server"
+    destinations:
+      discord: "Discord"
+      rss: "RSS Reader"
+    documentation: "API Documentation"
     error:
       select_one: "You must select at least one category."
       unknown: "Sorry, there was a problem with your subscription."
-    integration: "Create a custom integration with a RESTful JSON API:"
+    integration_html: "Want to create your own integration? View the %{link}."
     permission: "This requires the <b>Manage Webhooks</b> permission."
-    preferences: "Choose your preferences"
     region: "Region"
-    rss: "For Your RSS Reader"
+    steps:
+      categories: "3. Which categories would you like to subscribe to?"
+      destination: "2. Where would you like to receive your news?"
+      region: "1. What is your region?"
     submit: "Subscribe"
     success:
       flash: "You are now subscribed to Lodestone News updates."
       message: "Lodestone News updates will now be posted in this channel."
-    title: "FFXIV Lodestone News"
+    title: "Create your subscription"
+    view_feed: "View Feed"
+  title: "FFXIV Lodestone News"

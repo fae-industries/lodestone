@@ -1,6 +1,9 @@
 class FeedsController < ApplicationController
   before_action :set_headers, :check_freshness, :render_feed, except: :subscribe
 
+  # TODO: This was a form-based workaround to avoid writing JS.
+  # Implement a dynamic link button and consolidate this to one action.
+
   def na
   end
 

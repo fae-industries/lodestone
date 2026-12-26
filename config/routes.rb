@@ -1,14 +1,7 @@
 Rails.application.routes.draw do
   get 'locale/set', to: 'locale#update'
 
-  resource :feed, only: [], defaults: { format: :xml } do
-    Lodestone.locales.each do |locale|
-      get locale
-    end
-
-    post 'subscribe'
-  end
-
+  # Discord
   resource :webhook, only: [] do
     post 'subscribe'
     get 'save'
@@ -31,6 +24,15 @@ Rails.application.routes.draw do
     end
   end
 
+  # RSS
+  resource :feed, only: [], defaults: { format: :xml } do
+    Lodestone.locales.each do |locale|
+      get locale
+    end
+
+    post 'subscribe'
+  end
+
   get 'docs', to: redirect('https://documenter.getpostman.com/view/1779678/TzXzDHVk')
 
   # 404 for unknown API routes
@@ -40,5 +42,5 @@ Rails.application.routes.draw do
   # 404 for all other unknown routes
   match '*path', via: :all, to: redirect('/')
 
-  root 'static#index'
+  root 'subscriptions#new'
 end

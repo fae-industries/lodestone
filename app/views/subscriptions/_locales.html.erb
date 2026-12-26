@@ -1,0 +1,7 @@
+    <div class="d-flex justify-content-center">
+      <% %w(en fr de).each do |locale| %>
+        <%= link_to locale_set_path(locale: locale), class: 'mx-2' do %>
+          <%= image_tag("#{locale}.png") %>
+        <% end %>
+      <% end %>
+    </div>
