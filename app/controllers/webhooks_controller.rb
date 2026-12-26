@@ -8,7 +8,7 @@ class WebhooksController < ApplicationController
                   allow_other_host: true)
     else
       flash[:error] = I18n.t('subscribe.error.select_one')
-      redirect_to root_path(locale: params[:locale])
+      redirect_to root_path
     end
   end
 
