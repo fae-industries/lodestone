@@ -16,8 +16,8 @@
               { required: true, class: 'form-control', data: { action: 'change->subscribe#selectRegion' } } %>
           </div>
           <div class="form-group d-none" data-subscribe-target="destination">
-            <%= f.label :locale, t('subscribe.steps.destination') %>
-            <%= f.select :locale, destination_options, { include_blank: true },
+            <%= f.label :destination, t('subscribe.steps.destination') %>
+            <%= f.select :destination, destination_options, { include_blank: true },
             { required: true, class: 'form-control', data: { action: 'change->subscribe#selectDestination' } } %>
           </div>
           <div class="d-none" data-subscribe-target="discordFinalStep">
