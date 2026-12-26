@@ -19,12 +19,14 @@ gem 'nokogiri', '~> 1.18'
 gem 'tzinfo'
 gem 'bootstrap', '~> 4.3.1'
 gem 'ostruct'
+gem 'importmap-rails', '>= 2.2'
+gem 'stimulus-rails'
 
 group :development do
   gem 'puma'
   gem 'annotaterb'
   gem 'web-console'
-  gem 'byebug', platforms: [:mri, :mingw, :x64_mingw]
+  gem 'byebug', platforms: [:mri, :windows]
   gem 'listen'
   gem 'spring'
   gem 'i18n_yaml_sorter'
