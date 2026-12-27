@@ -8,7 +8,6 @@ export default class extends Controller {
   }
 
   selectRegion(event) {
-    this.destinationTarget.classList.remove('d-none')
     this.rssLinkTarget.setAttribute('href', `/feed/${event.target.value}`)
   }
 

@@ -20,11 +20,10 @@ en:
       select_one: "You must select at least one category."
       unknown: "Sorry, there was a problem with your subscription."
     integration_html: "Want to create your own integration? View the %{link}."
-    region: "Region"
     steps:
-      categories: "3. Which categories would you like to subscribe to?"
-      destination: "2. Where would you like to receive your news?"
-      region: "1. What is your region?"
+      categories: "Which categories would you like to subscribe to?"
+      destination: "Where would you like to receive your news?"
+      region: "What is your region?"
     submit: "Subscribe"
     success:
       flash: "You are now subscribed to Lodestone News updates."
