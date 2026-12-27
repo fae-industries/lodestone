@@ -23,7 +23,7 @@ en:
     steps:
       categories: "Which categories would you like to subscribe to?"
       destination: "Where would you like to receive your news?"
-      region: "What is your region?"
+      locale: "What is your region?"
     submit: "Subscribe"
     success:
       flash: "You are now subscribed to Lodestone News updates."

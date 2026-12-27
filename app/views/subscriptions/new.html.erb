@@ -11,9 +11,9 @@
       <div class="card-body">
         <%= form_with(url: subscribe_webhook_path, local: true, class: 'form', data: { controller: 'subscribe' }) do |f| %>
           <div class="form-group">
-            <%= f.label :locale, t('subscribe.steps.region') %>
+            <%= f.label :locale, t('subscribe.steps.locale') %>
             <%= f.select :locale, locale_options(@locale), {},
-              { class: 'form-control', data: { action: 'change->subscribe#selectRegion' } } %>
+              { class: 'form-control', data: { action: 'change->subscribe#selectLocale' } } %>
           </div>
           <div class="form-group" data-subscribe-target="destination">
             <%= f.label :destination, t('subscribe.steps.destination') %>

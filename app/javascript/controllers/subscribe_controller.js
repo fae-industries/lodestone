@@ -7,7 +7,7 @@ export default class extends Controller {
   connect() {
   }
 
-  selectRegion(event) {
+  selectLocale(event) {
     this.rssLinkTarget.setAttribute('href', `/feed/${event.target.value}`)
   }
 
