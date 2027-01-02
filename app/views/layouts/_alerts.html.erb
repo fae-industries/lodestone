@@ -1,5 +1,5 @@
 <% flash.to_hash.except('timedout').each do |key, value| %>
-  <div class="alert alert-dismissable fade show <%= flash_class(key) %> my-2">
+  <div class="alert <%= flash_class(key) %> my-2">
     <%= value.html_safe %>
   </div>
 <% end %>
