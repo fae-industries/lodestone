@@ -21,6 +21,7 @@ gem 'bootstrap', '~> 4.3.1'
 gem 'ostruct'
 gem 'importmap-rails', '>= 2.2'
 gem 'stimulus-rails'
+gem 'omniauth-oauth2'
 
 group :development do
   gem 'puma'

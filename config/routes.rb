@@ -1,6 +1,10 @@
 Rails.application.routes.draw do
   get 'locale/set', to: 'locale#update'
 
+  # OAuth (Patreon)
+  get 'auth/:provider/callback', to: 'sessions#create'
+  get 'auth/failure', to: 'sessions#failure'
+
   # Discord
   resource :webhook, only: [] do
     post 'subscribe'

@@ -18,6 +18,7 @@ en:
     documentation: "API Documentation"
     error:
       select_one: "You must select at least one category."
+      not_expedient_eligible: "You are not eligible for Expedient delivery."
       unknown: "Sorry, there was a problem with your subscription."
     integration_html: "Want to create your own integration? View the %{link}."
     steps:
@@ -27,6 +28,7 @@ en:
     submit: "Subscribe"
     success:
       flash: "You are now subscribed to Lodestone News updates."
+      expedient: "You are eligible for Expedient delivery."
       message: "Lodestone News updates will now be posted in this channel."
     title: "Create your subscription"
     view_feed: "View Feed"

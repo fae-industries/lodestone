@@ -43,8 +43,11 @@ discord:
     client_id: 123456789
     client_secret: abc123
   production:
-    client_id: 234567890
+    client_id: 234567891
     client_secret: def456
+patreon:
+  client_id: 345678912
+  client_secret: ghi789
 ```
 
 #### Load the database
