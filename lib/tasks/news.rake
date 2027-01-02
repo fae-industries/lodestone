@@ -35,12 +35,12 @@ namespace :news do
 
         # Send up to 10 embeds per execution to reduce requests
         news.map(&:embed).each_slice(10).each do |embeds|
-          # Deliver to the premium webhooks first
-          premium_webhooks = webhooks = Webhook.where(locale: locale, premium: true, category => true).order(:id)
-          deliver(premium_webhooks, embeds, locale, category, 'Premium')
+          # Deliver to the expedient webhooks first
+          expedient_webhooks = webhooks = Webhook.where(locale: locale, expedient: true, category => true).order(:id)
+          deliver(expedient_webhooks, embeds, locale, category, 'Expedient')
 
           # Then deliver to the rest, shuffled for fairness
-          webhooks = Webhook.where(locale: locale, premium: false, category => true).shuffle
+          webhooks = Webhook.where(locale: locale, expedient: false, category => true).shuffle
           deliver(webhooks, embeds, locale, category, 'Standard')
         end
       end

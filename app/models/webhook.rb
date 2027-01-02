@@ -4,10 +4,10 @@
 #
 #  id          :bigint           not null, primary key
 #  developers  :boolean
+#  expedient   :boolean          default(FALSE)
 #  locale      :string(255)      not null
 #  maintenance :boolean
 #  notices     :boolean
-#  premium     :boolean          default(FALSE)
 #  status      :boolean
 #  topics      :boolean
 #  updates     :boolean

@@ -10,7 +10,7 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_12_24_125936) do
+ActiveRecord::Schema[8.1].define(version: 2027_01_02_013049) do
   create_table "news", charset: "utf8", collation: "utf8_general_ci", force: :cascade do |t|
     t.string "uid", null: false
     t.string "url", null: false
@@ -50,7 +50,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_12_24_125936) do
     t.boolean "developers"
     t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
-    t.boolean "premium", default: false
+    t.boolean "expedient", default: false
     t.index ["developers"], name: "index_webhooks_on_developers"
     t.index ["locale"], name: "index_webhooks_on_locale"
     t.index ["maintenance"], name: "index_webhooks_on_maintenance"
