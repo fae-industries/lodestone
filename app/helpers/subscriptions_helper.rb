@@ -15,4 +15,8 @@ module SubscriptionsHelper
       [t('subscribe.destinations.rss'), 'rss'],
     ], selected)
   end
+
+  def patreon_url
+    'https://www.patreon.com/cw/raelys'
+  end
 end

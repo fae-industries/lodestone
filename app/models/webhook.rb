@@ -18,6 +18,9 @@
 class Webhook < ApplicationRecord
   validates_presence_of :url, :locale
 
+  STANDARD_SPEED = 'standard'.freeze
+  EXPEDIENT_SPEED = 'expedient'.freeze
+
   Lodestone.categories.each do |category|
     scope category, -> { where(category => true) }
   end

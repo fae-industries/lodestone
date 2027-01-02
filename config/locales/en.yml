@@ -21,10 +21,17 @@ en:
       not_expedient_eligible: "You are not eligible for Expedient delivery."
       unknown: "Sorry, there was a problem with your subscription."
     integration_html: "Want to create your own integration? View the %{link}."
+    expedient:
+      button: "Click here to validate your pledge."
+      info_html: "Expedient delivery is available for %{link} supporters who have pledged at least $5 USD. Expedient subscribers receive news posts before Standard subscribers."
+    speed:
+      standard: "Standard"
+      expedient: "Expedient"
     steps:
-      categories: "Which categories would you like to subscribe to?"
+      categories: "Select the categories you would like to subscribe to."
       destination: "Where would you like to receive your news?"
       locale: "What is your region?"
+      speed: "Select your delivery speed."
     submit: "Subscribe"
     success:
       flash: "You are now subscribed to Lodestone News updates."

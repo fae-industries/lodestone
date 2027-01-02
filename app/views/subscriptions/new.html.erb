@@ -9,7 +9,8 @@
         <h5 class="mb-0"><%= t('subscribe.title') %></h5>
       </div>
       <div class="card-body">
-        <%= form_with(url: subscribe_webhook_path, local: true, class: 'form', data: { controller: 'subscribe' }) do |f| %>
+        <%= form_with(url: '/auth/patreon', id: 'omniauth-form') do %><% end %>
+        <%= form_with(url: subscribe_webhook_path, class: 'form', scope: 'webhook', data: { controller: 'subscribe' }) do |f| %>
           <div class="form-group">
             <%= f.label :locale, t('subscribe.steps.locale') %>
             <%= f.select :locale, locale_options(@locale), {},
@@ -22,10 +23,29 @@
           </div>
           <div data-subscribe-target="discordFinalStep">
             <div class="form-group">
+              <%= label_tag nil, t('subscribe.steps.speed'), class: 'mb-0' %>
+              <% unless session[:expedient] %>
+                <div class="pledge-info">
+                  <p class="mb-0">
+                    <%= t('subscribe.expedient.info_html', link: link_to('Patreon', patreon_url, target: '_blank')) %>
+                  </p>
+                  <%= button_tag t('subscribe.expedient.button'), form: 'omniauth-form', class: 'btn btn-link mb-1' %>
+                </div>
+              <% end %>
+              <div class="form-check">
+                <%= f.radio_button :speed, Webhook::STANDARD_SPEED, checked: !session[:expedient], class: 'form-check-input' %>
+                <%= f.label :speed_standard, t('subscribe.speed.standard') %>
+              </div>
+              <div class="form-check">
+                <%= f.radio_button :speed, Webhook::EXPEDIENT_SPEED, checked: session[:expedient], disabled: !session[:expedient], class: 'form-check-input' %>
+                <%= f.label :speed_expedient,  t('subscribe.speed.expedient') %>
+              </div>
+            </div>
+            <div class="form-group">
               <%= label_tag nil, t('subscribe.steps.categories'), class: 'mb-0' %>
               <% Lodestone.categories.each do |category| %>
-                <div class="form-check ml-3">
-                  <%= check_box_tag category, '1', @categories[category] == '1', class: 'form-check-input' %>
+                <div class="form-check">
+                  <%= f.checkbox category, checked: @categories[category] == '1', class: 'form-check-input' %>
                   <%= f.label category, t("categories.#{category}"), class: 'form-check-label' %>
                 </div>
               <% end %>
@@ -45,7 +65,7 @@
 
 <div class="mt-3 text-center">
   <%= link_to t('social.discord'), 'https://discord.gg/UG3bDKawfJ', class: 'btn discord mt-2', target: '_blank' %>
-  <%= link_to t('social.patreon'), 'https://www.patreon.com/cw/raelys', class: 'btn patreon mt-2', target: '_blank' %>
+  <%= link_to t('social.patreon'), patreon_url, class: 'btn patreon mt-2', target: '_blank' %>
 </div>
 
 <p class="mt-3 text-center">
